@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="grid">
+    <div class="card">
+        <h2>Hello {{ current_user.username }}!</h2>
+        {% if goals %}
+            <p class="muted">Daily goal: {{ goals.daily_minutes }} minutes</p>
+            <p class="muted">Weekly goal: {{ goals.days_per_week }} days</p>
+        {% else %}
+            <p class="muted">Set goals to start tracking your progress.</p>
+            <a class="btn primary" href="{{ url_for('manage_goals') }}">Define Goals</a>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h3>Today's Progress</h3>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ (progress.today_minutes / progress.daily_goal * 100) if progress.daily_goal else 0 }}%"></div>
+        </div>
+        <p>{{ progress.today_minutes }} / {{ progress.daily_goal or 0 }} minutes</p>
+    </div>
+
+    <div class="card">
+        <h3>This Week</h3>
+        <p>{{ progress.unique_days }} / {{ progress.weekly_day_goal or 0 }} workout days</p>
+        <p>{{ progress.week_minutes }} / {{ progress.weekly_minutes_goal or 0 }} minutes</p>
+    </div>
+
+    <div class="card full">
+        <div class="card-header">
+            <h3>Recent Workouts</h3>
+            <a class="btn" href="{{ url_for('create_workout') }}">Add Workout</a>
+        </div>
+        {% if workouts %}
+            <ul class="list">
+                {% for workout in workouts %}
+                    <li>
+                        <div>
+                            <strong>{{ workout.activity }}</strong>
+                            <p class="muted">{{ workout.workout_date.strftime('%b %d, %Y') }}</p>
+                        </div>
+                        <span class="badge">{{ workout.duration_minutes }} min</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>No workouts yet. Start your first session!</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

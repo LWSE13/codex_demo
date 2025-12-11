@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card narrow">
+    <h1>Update your goals</h1>
+    <form method="post" class="form">
+        <label>Minutes per day
+            <input type="number" name="daily_minutes" min="10" value="{{ goals.daily_minutes if goals else 30 }}" required>
+        </label>
+        <label>Days per week
+            <input type="number" name="days_per_week" min="1" max="7" value="{{ goals.days_per_week if goals else 3 }}" required>
+        </label>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <button class="btn primary" type="submit">Save goals</button>
+    </form>
+</section>
+{% endblock %}
