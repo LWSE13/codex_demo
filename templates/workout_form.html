@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="card narrow">
+    <h1>Log a workout</h1>
+    <form method="post" class="form">
+        <label>Activity
+            <input type="text" name="activity" required placeholder="Running, yoga, strength...">
+        </label>
+        <label>Duration (minutes)
+            <input type="number" name="duration" min="1" required>
+        </label>
+        <label>Date
+            <input type="date" name="workout_date" value="{{ date.today().strftime('%Y-%m-%d') }}" required>
+        </label>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <button class="btn primary" type="submit">Save workout</button>
+    </form>
+</section>
+{% endblock %}
